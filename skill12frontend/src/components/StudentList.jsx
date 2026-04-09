@@ -6,27 +6,31 @@ function StudentList() {
   const [students, setStudents] = useState([]);
   const [selected, setSelected] = useState(null);
 
-  const fetchStudents = async () => {
-    try {
-      const res = await axios.get("http://localhost:8080/students");
-      setStudents(res.data);
-    } catch (error) {
-      console.error("Error fetching students:", error);
-    }
-  };
+  const API = import.meta.env.VITE_API_URL;
+
+const fetchStudents = async () => {
+  try {
+    const res = await axios.get(`${API}/students`);
+    setStudents(res.data);
+  } catch (error) {
+    console.error("Error fetching students:", error);
+  }
+};
 
   useEffect(() => {
     fetchStudents();
   }, []);
 
-  const deleteStudent = async (id) => {
-    try {
-      await axios.delete(`http://localhost:8080/students/${id}`);
-      fetchStudents();
-    } catch (error) {
-      console.error("Error deleting student:", error);
-    }
-  };
+  
+
+const deleteStudent = async (id) => {
+  try {
+    await axios.delete(`${API}/students/${id}`);
+    fetchStudents();
+  } catch (error) {
+    console.error("Error deleting student:", error);
+  }
+};
 
   return (
     <div className="student-page">

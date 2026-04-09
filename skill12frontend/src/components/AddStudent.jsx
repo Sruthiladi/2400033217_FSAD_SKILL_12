@@ -31,12 +31,14 @@ function AddStudent({ fetchStudents, selected, setSelected }) {
     }
 
     try {
-      if (selected) {
-        await axios.put(`http://localhost:8080/students/${selected.id}`, form);
-        setSelected(null);
-      } else {
-        await axios.post("http://localhost:8080/students", form);
-      }
+      const API = import.meta.env.VITE_API_URL;
+
+if (selected) {
+  await axios.put(`${API}/students/${selected.id}`, form);
+  setSelected(null);
+} else {
+  await axios.post(`${API}/students`, form);
+}
 
       setForm({ name: "", email: "", course: "" });
       fetchStudents();
